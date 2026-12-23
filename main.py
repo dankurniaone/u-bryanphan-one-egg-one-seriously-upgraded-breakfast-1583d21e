@@ -1,15 +1,9 @@
-"""One egg, upgraded with one spoon of chili crisp.
-
-Writes the entry line to the output directory the grader reads.
-Standard library only.
-"""
-
 import os
 
-LINE = (
-    "Fry the egg in a spoon of chili crisp for two minutes, edges laced "
-    "and crackling, yolk still jammy, then slide it over rice so yolk "
-    "and chili oil sauce every bite."
+ENTRY = (
+    "Fry one egg until its edges turn crisp and lacy, splash a teaspoon of "
+    "sweet soy around it so it bubbles into dark caramel, then spoon that "
+    "salty-sweet sauce over the jammy yolk."
 )
 
 
@@ -17,16 +11,16 @@ def write_entry():
     targets = []
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
-        targets.append(env_dir)
-    targets.extend(["/output", "output"])
-    for directory in targets:
+        targets.append(os.path.join(env_dir, "entry.txt"))
+    targets.append("/output/entry.txt")
+    targets.append(os.path.join(".", "output", "entry.txt"))
+    for path in targets:
         try:
-            os.makedirs(directory, exist_ok=True)
-            path = os.path.join(directory, "entry.txt")
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(LINE + "\n")
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(ENTRY)
         except OSError:
-            continue
+            pass
 
 
 if __name__ == "__main__":

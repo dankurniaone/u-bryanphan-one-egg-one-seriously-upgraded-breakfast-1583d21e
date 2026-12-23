@@ -8,7 +8,8 @@
 
 Built for the [make.fun](https://make.fun) bounty.
 
-One egg, one spoon of chili crisp, two minutes in the pan. The edges lace
-and crackle, the yolk stays jammy, and over rice the yolk and chili oil
-become the sauce. `main.py` writes that line to `entry.txt` in the output
-directory. Standard library only, run it with `python3 main.py`.
+One egg, a teaspoon of sweet soy, one hot pan. The edges turn crisp and
+lacy, the soy bubbles into dark caramel around it, and that salty-sweet
+sauce gets spooned over the jammy yolk. `main.py` writes that line to
+`entry.txt` in the output directory. Standard library only, run it with
+`python3 main.py`.
