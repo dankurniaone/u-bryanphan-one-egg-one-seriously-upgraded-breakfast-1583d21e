@@ -1,27 +1,28 @@
 import os
 
-ENTRY = (
-    "Fry one egg until its edges turn crisp and lacy, splash a teaspoon of "
-    "sweet soy around it so it bubbles into dark caramel, then spoon that "
-    "salty-sweet sauce over the jammy yolk."
-)
+ENTRY_LINE = "Crumble feta into a hot pan, crack one egg over it, and fry until the cheese becomes a crisp salty crust and the yolk stays jammy enough to sauce every bite."
 
 
-def write_entry():
-    targets = []
+def emit_entry():
+    output_dirs = []
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
-        targets.append(os.path.join(env_dir, "entry.txt"))
-    targets.append("/output/entry.txt")
-    targets.append(os.path.join(".", "output", "entry.txt"))
-    for path in targets:
+        output_dirs.append(env_dir)
+    output_dirs.append("/output")
+    output_dirs.append("./output")
+    for output_dir in output_dirs:
         try:
-            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(ENTRY)
-        except OSError:
-            pass
+            os.makedirs(output_dir, exist_ok=True)
+            path = os.path.join(output_dir, "entry.txt")
+            with open(path, "w", encoding="utf-8", newline="\n") as handle:
+                handle.write(ENTRY_LINE + "\n")
+            return
+        except Exception:
+            continue
 
 
 if __name__ == "__main__":
-    write_entry()
+    try:
+        emit_entry()
+    except Exception:
+        pass
